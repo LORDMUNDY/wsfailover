@@ -1,15 +1,47 @@
 {
   "name": "wsfailover",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Supervised WebSocket client that fails over across endpoints when data stops arriving. Zero dependencies.",
   "type": "module",
   "main": "src/index.js",
-  "exports": "./src/index.js",
-  "files": ["src"],
-  "scripts": { "test": "node --test test/*.test.js" },
-  "engines": { "node": ">=22" },
-  "keywords": ["websocket", "failover", "watchdog", "reconnect", "realtime"],
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=95 test/*.test.js",
+    "example": "node examples/simulated.js",
+    "live": "node examples/live.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "websocket",
+    "websocket-client",
+    "failover",
+    "high-availability",
+    "watchdog",
+    "reconnect",
+    "realtime",
+    "zero-dependency"
+  ],
   "author": "LORD MUNDY (https://github.com/LORDMUNDY)",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/LORDMUNDY/wsfailover" }
+  "homepage": "https://github.com/LORDMUNDY/wsfailover#readme",
+  "bugs": {
+    "url": "https://github.com/LORDMUNDY/wsfailover/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LORDMUNDY/wsfailover"
+  }
 }
