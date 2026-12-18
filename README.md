@@ -1,12 +1,12 @@
 ```text
 wsfailover
 
-Supervised WebSocket client that fails over across endpoints
-when data stops arriving. Zero dependencies. Node 22+.
+supervised websocket client that fails over across endpoints
+when data stops arriving. zero dependencies. node 22+.
 
 > the problem
-  A WebSocket can stay "open" and simply stop delivering data.
-  The process looks alive, the output looks like a quiet market,
+  a websocket can stay "open" and simply stop delivering data.
+  the process looks alive, the output looks like a quiet market,
   and nothing ever recovers. wsfailover treats silence as failure.
 
 > what it does
@@ -18,7 +18,7 @@ when data stops arriving. Zero dependencies. Node 22+.
   - never throws from socket callbacks; errors are events
 
 > install
-  npm install github:LORDMUNDY/wsfailover
+  npm install github:lordmundy/wsfailover
 
 > test
   npm test        10 tests, node:test, no dependencies
@@ -26,7 +26,9 @@ when data stops arriving. Zero dependencies. Node 22+.
 
 [![ci](https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml/badge.svg)](https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml)
 
-## Usage
+```text
+> usage
+```
 
 ```js
 import { FailoverSocket } from "wsfailover";
@@ -34,10 +36,9 @@ import { FailoverSocket } from "wsfailover";
 const ws = new FailoverSocket(
   ["wss://node-a.example.com", "wss://node-b.example.com"],
   {
-    idleMs: 60_000,          // switch endpoint after 60 s of silence
+    idleMs: 60_000,           // switch endpoint after 60 s of silence
     downAfterMs: 30 * 60_000, // emit "down" after 30 min without data
-    onOpen: (socket) =>
-      socket.send(JSON.stringify({ op: "subscribe", channel: "updates" })),
+    onOpen: (socket) => socket.send(JSON.stringify({ op: "subscribe", channel: "updates" })),
   },
 );
 
@@ -49,25 +50,32 @@ ws.on("recovered", ({ downMs }) => { /* all clear */ });
 ws.start();
 ```
 
-## API
+```text
+> options
+  idleMs          90000       silence that triggers a switch to the next endpoint
+  downAfterMs     1800000     silence that emits "down" (once per outage)
+  checkEveryMs    5000        watchdog interval
+  retireDelayMs   2000        grace period before a replaced socket is closed
+  onOpen(s, url)              called on every new connection
+  create(url)     WebSocket   socket factory, injectable for tests or other clients
+  now()           Date.now    clock, injectable for tests
 
-| Option | Default | Meaning |
-|---|---|---|
-| `idleMs` | `90000` | silence that triggers a switch to the next endpoint |
-| `downAfterMs` | `1800000` | silence that emits `down` (once per outage) |
-| `checkEveryMs` | `5000` | watchdog interval |
-| `retireDelayMs` | `2000` | grace period before a replaced socket is closed |
-| `onOpen(socket, url)` | | called on every new connection |
-| `create(url)` | `new WebSocket(url)` | socket factory, injectable for tests or other clients |
-| `now()` | `Date.now` | clock, injectable for tests |
+> events
+  open · message · failover · down · recovered · error
 
-Events: `open`, `message`, `failover`, `down`, `recovered`, `error`.
-Methods: `start()`, `stop()`, `send(data)`, `check()`, `failover(reason)`, `stats`.
+> methods
+  start() · stop() · send(data) · check() · failover(reason) · stats
 
-## Design notes
+> design notes
+  - silence is the failure signal. close and error events are not
+    enough: providers that hit rate limits often keep the socket
+    open and stop sending.
+  - two clocks. the idle clock resets on every failover so each
+    endpoint gets a full window. the outage clock only resets on
+    real data, so "down" still fires while cycling dead endpoints.
+  - replace, then retire. closing a socket before its replacement
+    exists leaves a gap, and some clients emit errors after close.
+    the old socket is ignored at once and closed after a grace period.
 
-- **Silence is the failure signal.** Close and error events are not enough: providers that hit rate limits often keep the socket open and stop sending.
-- **Two clocks.** The idle clock resets on every failover so each endpoint gets a full window. The outage clock only resets on real data, so `down` still fires while cycling through dead endpoints.
-- **Replace, then retire.** Closing a socket before its replacement exists leaves a gap, and some clients emit errors asynchronously after close. The old socket is ignored immediately and closed after a grace period.
-
-Built by [LORDMUNDY](https://github.com/LORDMUNDY) · MIT License
+built by lordmundy · mit license
+```
