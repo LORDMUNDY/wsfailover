@@ -24,6 +24,8 @@ when data stops arriving. Zero dependencies. Node 22+.
   npm test        10 tests, node:test, no dependencies
 ```
 
+[![ci](https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml/badge.svg)](https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml)
+
 ## Usage
 
 ```js
