@@ -89,7 +89,7 @@ export class FailoverSocket extends EventEmitter {
       this.emit("down", { sinceMs: silent, attempts: this.attempt });
     }
     const idle = now - this.idleSince;
-    if (idle >= this.idleMs) this.failover(`no data for ${Math.round(idle / 1000)}s`);
+    if (idle >= this.idleMs) this.failover(`no data for ${formatMs(idle)}`);
   }
 
   /** Switch to the next endpoint now. */
@@ -159,4 +159,8 @@ export class FailoverSocket extends EventEmitter {
 function on(target, type, fn) {
   if (typeof target.addEventListener === "function") target.addEventListener(type, fn);
   else if (typeof target.on === "function") target.on(type, fn);
+}
+
+function formatMs(ms) {
+  return ms < 10_000 ? `${Math.round(ms)}ms` : `${Math.round(ms / 1000)}s`;
 }
