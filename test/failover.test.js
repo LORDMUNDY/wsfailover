@@ -132,3 +132,51 @@ test("down still fires while failing over through dead endpoints", () => {
   assert.equal(down, 1);
   ws.stop();
 });
+
+test("failover reason reports short silences in milliseconds and long ones in seconds", () => {
+  const reasons = [];
+  let t = 0;
+  const ws = new FailoverSocket(["a", "b"], {
+    idleMs: 500,
+    create: () => ({ readyState: 1, send() {}, close() {}, on() {} }),
+    now: () => t,
+  });
+  ws.on("failover", ({ reason }) => reasons.push(reason));
+  ws.start();
+  t = 750; ws.check();
+  ws.idleMs = 60_000;
+  t = 750 + 61_000; ws.check();
+  ws.stop();
+  assert.deepEqual(reasons, ["no data for 750ms", "no data for 61s"]);
+});
+
+test("socket errors become error events and stats report the current endpoint", () => {
+  const { ws, sockets } = harness(["wss://a", "wss://b"]);
+  const errors = [];
+  ws.on("error", (err, url) => errors.push([err.message, url]));
+  ws.start();
+  sockets[0].open();
+  sockets[0].emit("error", { error: new Error("boom") });
+  assert.deepEqual(errors, [["boom", "wss://a"]]);
+  assert.deepEqual(ws.stats, { url: "wss://a", attempt: 0, lastDataAt: 0, down: false });
+  ws.stop();
+});
+
+test("a socket factory that throws is reported, not thrown", () => {
+  const errors = [];
+  const ws = new FailoverSocket(["wss://a"], { create: () => { throw new Error("refused"); }, checkEveryMs: 1e9 });
+  ws.on("error", (err, url) => errors.push([err.message, url]));
+  ws.start();
+  ws.stop();
+  assert.deepEqual(errors, [["refused", "wss://a"]]);
+});
+
+test("send returns false until the socket is open", () => {
+  const { ws, sockets } = harness(["wss://a"]);
+  ws.start();
+  assert.equal(ws.send("early"), false);
+  sockets[0].open();
+  assert.equal(ws.send("ready"), true);
+  assert.deepEqual(sockets[0].sent, ["ready"]);
+  ws.stop();
+});
