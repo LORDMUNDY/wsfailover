@@ -24,7 +24,11 @@ when data stops arriving. zero dependencies. node 22+.
   npm install github:LORDMUNDY/wsfailover
 
 > test
-  npm test        10 tests, node:test, no dependencies
+  npm test            14 tests, node:test, no dependencies
+  npm run coverage    100% of lines, 95% gate in ci
+
+> types
+  typescript types included: src/index.d.ts
 ```
 
 
@@ -89,6 +93,18 @@ ws.start();
 mit license
 ```
 
-<p><a href="https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml"><img src="https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml/badge.svg" alt="ci"></a> <a href="https://github.com/LORDMUNDY/wsfailover/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-mit-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="license: mit"></a> <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=nodedotjs&logoColor=00e5ff" alt="node: >=22"></a> <a href="https://github.com/LORDMUNDY/wsfailover/blob/main/package.json"><img src="https://img.shields.io/badge/dependencies-0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="dependencies: 0"></a> <a href="https://github.com/LORDMUNDY/wsfailover/tree/main/test"><img src="https://img.shields.io/badge/tests-10%20passing-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="tests: 10 passing"></a></p>
+```text
+> examples
+  npm run example     offline: silent endpoint, then failover
+  npm run live -- <wss urls>
+                      real endpoints, see examples/live.js
+
+> files
+  src/index.js        the client, about 170 lines
+  src/index.d.ts      typescript types
+  test/               14 tests plus a type check
+```
+
+<p><a href="https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml"><img src="https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml/badge.svg" alt="ci"></a> <a href="https://github.com/LORDMUNDY/wsfailover/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-mit-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="license: mit"></a> <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=nodedotjs&logoColor=00e5ff" alt="node: >=22"></a> <a href="https://github.com/LORDMUNDY/wsfailover/blob/main/package.json"><img src="https://img.shields.io/badge/dependencies-0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="dependencies: 0"></a> <a href="https://github.com/LORDMUNDY/wsfailover/tree/main/test"><img src="https://img.shields.io/badge/tests-14%20passing-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="tests: 14 passing"></a> <a href="https://github.com/LORDMUNDY/wsfailover/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/coverage-100%25-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="coverage: 100%"></a> <a href="https://github.com/LORDMUNDY/wsfailover/blob/main/src/index.d.ts"><img src="https://img.shields.io/badge/types-included-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff&logo=typescript&logoColor=00e5ff" alt="types: included"></a> <a href="https://github.com/LORDMUNDY/wsfailover/actions/workflows/codeql.yml"><img src="https://github.com/LORDMUNDY/wsfailover/actions/workflows/codeql.yml/badge.svg" alt="codeql"></a> <a href="https://github.com/LORDMUNDY/wsfailover/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" alt="release: v1.1.0"></a></p>
 
 <p><a href="https://github.com/LORDMUNDY"><img src="https://avatars.githubusercontent.com/u/370743645?v=4&s=40" width="20" height="20" alt="LORDMUNDY"></a><a href="https://github.com/LORDMUNDY"><img src="https://img.shields.io/badge/built%20by-LORDMUNDY-00e5ff?style=flat-square&labelColor=1c1c1c&color=00e5ff" height="20" alt="built by LORDMUNDY"></a></p>
